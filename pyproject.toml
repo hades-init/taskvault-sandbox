@@ -1,0 +1,28 @@
+[project]
+name = "taskvault"
+version = "0.1.0"
+description = "A small task manager — sandbox repo with intentionally seeded bugs for the Codebase Crew."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+taskvault = "taskvault.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["taskvault"]
