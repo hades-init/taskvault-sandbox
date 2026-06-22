@@ -8,6 +8,8 @@ from .models import Task
 def completion_rate(tasks: list[Task]) -> float:
     """Fraction of tasks completed, in ``[0.0, 1.0]``. An empty list is ``0.0``."""
     done = sum(1 for t in tasks if t.done)
+    if not tasks:
+        return 0.0
     return done / len(tasks)
 
 
