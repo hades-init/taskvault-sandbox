@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 
 from .models import Priority, Task
@@ -34,7 +35,7 @@ def load(path: Path) -> list[Task]:
                 id=d["id"],
                 title=d["title"],
                 priority=Priority(d["priority"]),
-                due_date=d["due_date"],
+                due_date=date.fromisoformat(d["due_date"]) if d["due_date"] is not None else None,
                 done=d["done"],
                 tags=d["tags"],
             )
